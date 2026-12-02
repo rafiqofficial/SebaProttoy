@@ -1,0 +1,298 @@
+/* ==========================================================================
+   SebaProttoy — Responsive Breakpoints (Desktop, Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .features-grid,
+  .symptom-chips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-columns,
+  .comparison-grid,
+  .cost-split-columns,
+  .visit-output-grid,
+  .bondhu-shell,
+  .locker-split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-overview-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cost-sector-counts {
+    width: 100%;
+  }
+
+  .cost-count-badge {
+    flex: 1;
+  }
+
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-backdrop.is-visible {
+    display: block;
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    margin: 12px 14px 0;
+    padding: 10px 14px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .dashboard-main {
+    padding: 16px 14px 96px;
+    gap: 16px;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .dashboard-footer {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    position: relative;
+    top: 0;
+    margin: 10px 12px 0;
+    min-height: 60px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-left {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar-title {
+    font-size: 0.94rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-breadcrumb {
+    display: none;
+  }
+
+  .topbar-actions {
+    order: 2;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .profile-trigger-text {
+    display: none;
+  }
+
+  .profile-trigger-btn {
+    padding: 3px;
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+  }
+
+  .icon-action-btn,
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .topbar-search-wrap {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .search-input {
+    height: 42px;
+  }
+
+  .popover-anchor {
+    position: static;
+  }
+
+  .popover-panel {
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .features-grid,
+  .bill-summary-grid,
+  .symptom-chips-grid,
+  .comparison-details,
+  .cost-inc-exc-grid,
+  .locker-cards-grid,
+  .auth-form-two-col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .profile-quick-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .welcome-banner {
+    padding: 18px 16px;
+  }
+
+  .panel-card,
+  .emergency-panel,
+  .feature-card {
+    padding: 16px;
+  }
+
+  .dashboard-footer {
+    padding: 14px 16px 88px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding: 14px 12px 96px;
+    gap: 16px;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .welcome-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .followup-row,
+  .record-row,
+  .cost-hospital-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cost-row-price-box {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .record-view-btn {
+    align-self: flex-start;
+    min-height: 40px;
+  }
+
+  .segmented-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .segmented-tab {
+    flex: 1;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 0.76rem;
+  }
+
+  .voice-input-row,
+  .bondhu-composer-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .voice-input-row .mic-btn,
+  .bondhu-composer-bar .mic-btn,
+  .bondhu-composer-bar .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ai-hero-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .ai-hero-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ai-hero-controls .btn {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .bill-upload-actions {
+    width: 100%;
+  }
+
+  .bill-upload-actions .btn,
+  .bill-upload-actions .emergency-call-link {
+    min-height: 40px;
+  }
+
+  .emergency-number-row {
+    min-height: 48px;
+  }
+
+  .emergency-call-link {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+
+  .modal-dialog {
+    max-height: calc(100vh - 24px);
+  }
+}

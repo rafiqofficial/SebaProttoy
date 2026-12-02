@@ -1,0 +1,6 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SebaProttoy লোগো">
+  <rect width="40" height="40" rx="11" fill="#0A414C"/>
+  <path d="M20 9.5C14.201 9.5 9.5 14.201 9.5 20C9.5 25.799 14.201 30.5 20 30.5C25.799 30.5 30.5 25.799 30.5 20" stroke="#DFC89D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 14.5H22V18H25.5V22H22V25.5H18V22H14.5V18H18V14.5Z" fill="#FFFDF9"/>
+  <circle cx="29.5" cy="11.5" r="2.5" fill="#C99E6B"/>
+</svg>
