@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SebaProttoy — আপনার ব্যক্তিগত স্বাস্থ্যসেবা সহযোগী</title>
+    <meta
+      name="description"
+      content="আপনার ব্যক্তিগত স্বাস্থ্যসেবা সহযোগী — চিকিৎসার খরচ জানুন, নিজের চিকিৎসা বুঝুন, স্বাস্থ্য-তথ্য রাখুন নিরাপদে।"
+    />
+    <meta property="og:title" content="SebaProttoy — আপনার ব্যক্তিগত স্বাস্থ্যসেবা সহযোগী" />
+    <meta
+      property="og:description"
+      content="চিকিৎসার খরচ জানুন, নিজের চিকিৎসা বুঝুন, স্বাস্থ্য-তথ্য রাখুন নিরাপদে।"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside id="sidebar" class="sidebar" aria-label="প্রধান নেভিগেশন">
+        <div class="sidebar-brand">
+          <a href="./index.html" class="brand-lockup">
+            <div class="brand-top-row">
+              <img
+                src="./assets/icons/logo.svg"
+                alt="SebaProttoy লোগো"
+                class="brand-logo"
+                width="36"
+                height="36"
+                referrerpolicy="no-referrer"
+              />
+              <span class="brand-name">SebaProttoy</span>
+            </div>
+            <span class="brand-tagline-pill">আপনার ব্যক্তিগত স্বাস্থ্যসেবা সহযোগী</span>
+          </a>
+          <button
+            id="sidebar-close-btn"
+            type="button"
+            class="sidebar-close-btn"
+            aria-label="সাইডবার বন্ধ করুন"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Profile Card -->
+        <div class="sidebar-profile-wrap">
+          <button id="sidebar-profile-btn" type="button" class="sidebar-profile-card">
+            <img
+              src="./assets/images/user-avatar.jpg"
+              alt="রাহুল আহমেদ (AI-তৈরি নমুনা)"
+              class="sidebar-profile-avatar"
+              width="36"
+              height="36"
+              referrerpolicy="no-referrer"
+            />
+            <div class="sidebar-profile-meta">
+              <div id="sidebar-profile-name" class="sidebar-profile-name">রাহুল আহমেদ</div>
+              <div id="sidebar-profile-sub" class="sidebar-profile-sub">ঢাকা · রক্তের গ্রুপ O+</div>
+            </div>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">ওয়ার্কস্পেস</div>
+
+          <button type="button" class="nav-item is-active" data-nav-id="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span class="nav-item-text">ড্যাশবোর্ড</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="cost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="nav-item-text">চিকিৎসার খরচ খুঁজুন</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="bill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+            <span class="nav-item-text">হাসপাতালের বিল পরীক্ষা</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="visit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+              <circle cx="20" cy="10" r="2"></circle>
+            </svg>
+            <span class="nav-item-text">ডাক্তার ভিজিট সহকারী</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="files">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="nav-item-text">আমার মেডিকেল ফাইল</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="followup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="nav-item-text">ফলো-আপ ও রিমাইন্ডার</span>
+            <span id="nav-followup-badge" class="nav-count-badge tabular-nums">২</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="emergency">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span class="nav-item-text">জরুরি হাসপাতাল সহায়তা</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav-id="network">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span class="nav-item-text">ডাক্তার নেটওয়ার্ক</span>
+            <span class="nav-item-soon">শীঘ্রই</span>
+          </button>
+
+          <div class="nav-section-label">স্মার্ট টুলস</div>
+
+          <button type="button" class="nav-item bondhu-nav-accent" data-nav-id="bondhu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+            </svg>
+            <span class="nav-item-text"><span class="brand-wordmark">SebaProttoy</span> Ai</span>
+            <span class="nav-ai-tag">AI</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-ai-promo">
+            <div class="sidebar-ai-promo-head">
+              <span class="sidebar-ai-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+                </svg>
+              </span>
+              <span class="sidebar-ai-title">আপনার স্বাস্থ্য, আরও সহজে</span>
+            </div>
+            <div class="sidebar-ai-sub">রিপোর্ট, বিল ও ভিজিট প্রস্তুতি বাংলায় জানুন।</div>
+            <button type="button" class="btn btn-primary btn-full" data-go-view="bondhu">
+              <span class="brand-wordmark">SebaProttoy</span> Ai খুলুন ↗
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="mobile-menu-btn"
+              aria-label="মেনু খুলুন"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="topbar-context">
+              <span id="topbar-breadcrumb" class="topbar-breadcrumb"><span class="brand-wordmark">SebaProttoy</span> · মূল ড্যাশবোর্ড</span>
+              <h2 id="topbar-title" class="topbar-title">স্বাস্থ্যসেবা ড্যাশবোর্ড</h2>
+            </div>
+          </div>
+
+          <div id="topbar-search-wrap" class="topbar-search-wrap">
+            <div class="search-input-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="healthcare-search-input" class="sr-only">পরীক্ষা, সার্জারি বা সেবা খুঁজুন</label>
+              <input
+                id="healthcare-search-input"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="পরীক্ষা, সার্জারি, বিল বা SebaProttoy Ai খুঁজুন..."
+              />
+              <button
+                id="search-clear-btn"
+                type="button"
+                class="search-clear-btn"
+                aria-label="অনুসন্ধান মুছুন"
+                hidden
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="search-results-dropdown"
+              class="search-results-dropdown"
+              role="region"
+              aria-label="অনুসন্ধানের ফলাফল"
+              hidden
+            >
+              <div class="search-dropdown-header">
+                <span>অনুসন্ধানের ফলাফল</span>
+                <span>নমুনা তথ্য</span>
+              </div>
+              <div id="search-results-list" class="search-results-list"></div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <!-- Click Sound Toggle -->
+            <button
+              id="sound-toggle-btn"
+              type="button"
+              class="icon-action-btn is-sound-on"
+              aria-label="ক্লিক সাউন্ড বন্ধ করুন"
+              aria-pressed="true"
+              title="ক্লিক সাউন্ড চালু / বন্ধ"
+            >
+              <svg id="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+
+            <!-- Light / Dark Theme Toggle -->
+            <button
+              id="theme-toggle-btn"
+              type="button"
+              class="icon-action-btn"
+              aria-label="ডার্ক মোড চালু করুন"
+            >
+              <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
+
+            <!-- Notifications -->
+            <div class="popover-anchor">
+              <button
+                id="notification-btn"
+                type="button"
+                class="icon-action-btn"
+                aria-label="বিজ্ঞপ্তি ও নোটিফিকেশন দেখুন"
+                aria-expanded="false"
+                aria-controls="notification-popover"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span id="notification-count" class="notification-count tabular-nums">২</span>
+              </button>
+
+              <div id="notification-popover" class="popover-panel" role="region" aria-label="বিজ্ঞপ্তি ও নোটিফিকেশন" hidden>
+                <div class="popover-header">
+                  <div class="popover-title-group">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="popover-title">বিজ্ঞপ্তি ও নোটিফিকেশন</span>
+                    <span id="notif-new-pill" class="notif-new-pill tabular-nums">২টি নতুন</span>
+                  </div>
+                  <button id="mark-all-read-btn" type="button" class="popover-action-link">সব পঠিত</button>
+                </div>
+                <div id="notification-list" class="notification-list"></div>
+                <div class="popover-footer">
+                  <button id="notification-close-btn" type="button" class="btn btn-secondary btn-full">বন্ধ করুন</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Profile Trigger & Refined Profile Segment -->
+            <div class="popover-anchor">
+              <button
+                id="profile-btn"
+                type="button"
+                class="profile-trigger-btn"
+                aria-label="ব্যবহারকারীর প্রোফাইল"
+                aria-expanded="false"
+                aria-controls="profile-popover"
+              >
+                <img
+                  src="./assets/images/user-avatar.jpg"
+                  alt="রাহুল আহমেদের প্রোফাইল ছবি (AI-তৈরি নমুনা)"
+                  class="profile-avatar"
+                  width="30"
+                  height="30"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="profile-trigger-text">
+                  <div id="topbar-profile-name" class="profile-name">রাহুল আহমেদ</div>
+                  <div id="topbar-profile-role" class="profile-role">প্রোফাইল ও অ্যাকাউন্ট</div>
+                </div>
+              </button>
+
+              <div id="profile-popover" class="popover-panel" role="region" aria-label="ব্যবহারকারীর প্রোফাইল" hidden>
+                <div class="popover-header">
+                  <span class="popover-title">ব্যবহারকারীর প্রোফাইল</span>
+                  <span id="profile-auth-badge" class="view-kicker">সক্রিয় সেশন</span>
+                </div>
+                <div class="profile-popover-body">
+                  <div class="profile-summary-head">
+                    <img
+                      src="./assets/images/user-avatar.jpg"
+                      alt="রাহুল আহমেদ"
+                      class="profile-summary-avatar"
+                      width="48"
+                      height="48"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div>
+                      <div id="popover-profile-name" class="profile-name">রাহুল আহমেদ</div>
+                      <div id="popover-profile-sub" class="profile-role">ধানমন্ডি, ঢাকা · ০১৭xx-xxxxxx</div>
+                    </div>
+                  </div>
+
+                  <div class="profile-quick-stats profile-two-stats">
+                    <div class="profile-stat-tile">
+                      <div id="popover-profile-blood" class="profile-stat-val tabular-nums">O+</div>
+                      <div class="profile-stat-lbl">রক্তের গ্রুপ</div>
+                    </div>
+                    <div class="profile-stat-tile">
+                      <div id="popover-profile-records" class="profile-stat-val tabular-nums">৪টি</div>
+                      <div class="profile-stat-lbl">মেডিকেল নথি</div>
+                    </div>
+                  </div>
+
+                  <button id="profile-open-records-btn" type="button" class="profile-menu-action-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>আমার মেডিকেল রিপোর্ট</span>
+                  </button>
+
+                  <div class="profile-auth-row">
+                    <button id="profile-login-btn" type="button" class="btn btn-secondary">
+                      লগইন (Login)
+                    </button>
+                    <button id="profile-signup-btn" type="button" class="btn btn-primary">
+                      সাইন আপ (Sign Up)
+                    </button>
+                  </div>
+
+                  <button id="profile-logout-btn" type="button" class="profile-logout-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>লগআউট (Logout)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Workspace Views -->
+        <main class="dashboard-main">
+          <div class="demo-mode-banner" role="note">
+            <strong>ডেমো মোড:</strong> এখানে প্রদর্শিত সব তথ্য, হাসপাতালের তালিকা, খরচ, বিল, রিপোর্ট ও AI প্রিভিউ শুধুমাত্র ডেমো (নমুনা) হিসেবে ব্যবহৃত হয়েছে। Please do not enter real passwords or personal info.
+          </div>
+
+          <!-- VIEW 0: Main Dashboard Overview -->
+          <div class="workspace-stack view-section" data-view-section="dashboard">
+            <section class="welcome-banner" aria-labelledby="welcome-greeting">
+              <div class="welcome-content">
+                <div class="welcome-kicker"><span class="brand-wordmark">SebaProttoy</span> · ব্যক্তিগত স্বাস্থ্য সহযোগী</div>
+                <h1 id="welcome-greeting" class="welcome-heading">শুভ অপরাহ্ন, রাহুল আহমেদ</h1>
+                <p class="welcome-subtitle">
+                  খরচ তুলনা, বিল যাচাই, ভিজিট প্রস্তুতি ও স্বাস্থ্য তথ্য এক ড্যাশবোর্ডে।
+                </p>
+
+                <div class="quick-search-strip">
+                  <span>দ্রুত খুঁজুন:</span>
+                  <button type="button" class="quick-search-btn" data-quick-query="রক্ত পরীক্ষা">রক্ত পরীক্ষা</button>
+                  <button type="button" class="quick-search-btn" data-quick-query="সার্জারি">সার্জারি</button>
+                  <button type="button" class="quick-search-btn" data-quick-query="বিল পরীক্ষা">বিল পরীক্ষা</button>
+                  <button type="button" class="quick-search-btn" data-quick-query="SebaProttoy Ai"><span class="brand-wordmark">SebaProttoy</span> Ai</button>
+                </div>
+              </div>
+
+              <div class="welcome-actions">
+                <button type="button" class="btn btn-primary" data-go-view="bondhu">
+                  <span class="brand-wordmark">SebaProttoy</span> Ai খুলুন
+                </button>
+                <button type="button" class="btn btn-secondary" data-go-view="cost">
+                  খরচ খুঁজুন
+                </button>
+                <a href="tel:999" class="btn btn-danger-outline">
+                  জরুরি কল (৯৯৯)
+                </a>
+              </div>
+            </section>
+
+            <!-- Six Core Feature Cards (Minimal & Crisp) -->
+            <section aria-labelledby="core-features-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="core-features-heading" class="section-title">প্রয়োজনীয় সেবা</h2>
+                </div>
+              </div>
+
+              <div class="features-grid">
+                <button type="button" class="feature-card" data-go-view="cost">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8"></circle>
+                          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০১ · খরচ তুলনা</span>
+                    </div>
+                    <h3 class="feature-card-title">চিকিৎসার খরচ খুঁজুন</h3>
+                    <p class="feature-card-desc">জেলাভিত্তিক পরীক্ষা ও সার্জারির খরচ</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>তুলনা দেখুন</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="feature-card" data-go-view="bill">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <path d="M9 15l2 2 4-4"></path>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০২ · বিল যাচাই</span>
+                    </div>
+                    <h3 class="feature-card-title">হাসপাতালের বিল পরীক্ষা</h3>
+                    <p class="feature-card-desc">ছবি বা ফাইলে বিলের চার্জ যাচাই</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>বিল যাচাই করুন</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="feature-card" data-go-view="visit">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
+                          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+                          <circle cx="20" cy="10" r="2"></circle>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০৩ · ভিজিট সহায়তা</span>
+                    </div>
+                    <h3 class="feature-card-title">ডাক্তার ভিজিট সহকারী</h3>
+                    <p class="feature-card-desc">লিখে বা বাংলায় বলে প্রশ্ন সাজানো</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>প্রস্তুতি শুরু</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="feature-card" data-go-view="files">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০৪ · মেডিকেল লকার</span>
+                    </div>
+                    <h3 class="feature-card-title">আমার মেডিকেল ফাইল</h3>
+                    <p class="feature-card-desc">রিপোর্ট, প্রেসক্রিপশন ও অ্যালার্জি সংরক্ষণ</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>লকার খুলুন</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="feature-card" data-go-view="followup">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="16" y1="2" x2="16" y2="6"></line>
+                          <line x1="8" y1="2" x2="8" y2="6"></line>
+                          <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০৫ · সময়সূচি</span>
+                    </div>
+                    <h3 class="feature-card-title">ফলো-আপ ও রিমাইন্ডার</h3>
+                    <p class="feature-card-desc">ভিজিট, পরীক্ষা ও ওষুধের সময়সূচি</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>সময়সূচি দেখুন</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="feature-card is-emergency-card" data-go-view="emergency">
+                  <div>
+                    <div class="feature-card-top">
+                      <span class="feature-icon-box is-emergency" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                      </span>
+                      <span class="feature-meta-text">০৬ · জরুরি সেবা</span>
+                    </div>
+                    <h3 class="feature-card-title">জরুরি হাসপাতাল সহায়তা</h3>
+                    <p class="feature-card-desc">২৪/৭ ডিরেক্টরি ও সরাসরি ৯৯৯/১৬২৬৩ কল</p>
+                  </div>
+                  <div class="feature-card-footer">
+                    <span>ডিরেক্টরি দেখুন</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            <!-- Operational Workspace Columns -->
+            <div class="workspace-columns">
+              <div class="workspace-stack">
+                <!-- Upcoming Follow-ups -->
+                <section class="panel-card" aria-labelledby="followup-heading">
+                  <div class="panel-header">
+                    <div class="panel-title-wrap">
+                      <h2 id="followup-heading" class="panel-title">আসন্ন ফলো-আপ ও রিমাইন্ডার</h2>
+                      <p class="panel-subtitle">নমুনা সূচি · ক্লিক করে সম্পন্ন চিহ্নিত করুন</p>
+                    </div>
+
+                    <div class="segmented-tabs" role="group" aria-label="ফলো-আপ ফিল্টার">
+                      <button type="button" class="segmented-tab is-active" data-followup-filter="all" aria-pressed="true">সবগুলো</button>
+                      <button type="button" class="segmented-tab" data-followup-filter="pending" aria-pressed="false">বাকি আছে</button>
+                      <button type="button" class="segmented-tab" data-followup-filter="completed" aria-pressed="false">সম্পন্ন</button>
+                    </div>
+                  </div>
+
+                  <div id="followup-list" class="followup-list"></div>
+
+                  <div class="panel-footer-bar">
+                    <span id="followup-pending-summary" class="tabular-nums">বাকি আছে: ২টি</span>
+                    <button id="add-reminder-btn" type="button" class="btn btn-secondary">
+                      + নতুন রিমাইন্ডার
+                    </button>
+                  </div>
+                </section>
+
+                <!-- Recent Medical Records -->
+                <section class="panel-card" aria-labelledby="records-heading">
+                  <div class="panel-header">
+                    <div class="panel-title-wrap">
+                      <h2 id="records-heading" class="panel-title">সাম্প্রতিক মেডিকেল ফাইল</h2>
+                      <p class="panel-subtitle">নমুনা নথিপত্র · বিস্তারিত দেখতে খুলুন</p>
+                    </div>
+
+                    <div class="segmented-tabs" role="group" aria-label="মেডিকেল ফাইল ফিল্টার">
+                      <button type="button" class="segmented-tab is-active" data-record-filter="all" aria-pressed="true">সব নথি</button>
+                      <button type="button" class="segmented-tab" data-record-filter="lab" aria-pressed="false">ল্যাব</button>
+                      <button type="button" class="segmented-tab" data-record-filter="prescription" aria-pressed="false">প্রেসক্রিপশন</button>
+                    </div>
+                  </div>
+
+                  <div id="records-list" class="records-list"></div>
+                </section>
+              </div>
+
+              <!-- Right Column Sea-Green Segments -->
+              <div class="workspace-stack">
+                <!-- Emergency Hospital Shortcut with Direct Call Links -->
+                <section class="emergency-panel" aria-labelledby="emergency-shortcut-heading">
+                  <div class="emergency-header">
+                    <div>
+                      <div class="emergency-label">তাৎক্ষণিক কল · জরুরি সেবা</div>
+                      <h2 id="emergency-shortcut-heading" class="emergency-title">জরুরি সহায়তা</h2>
+                    </div>
+                  </div>
+                  <div class="emergency-numbers-box">
+                    <div class="emergency-number-row">
+                      <span>জাতীয় জরুরি সেবা</span>
+                      <a href="tel:999" class="emergency-call-link tabular-nums">কল ৯৯৯</a>
+                    </div>
+                    <div class="emergency-number-row">
+                      <span>স্বাস্থ্য বাতায়ন</span>
+                      <a href="tel:16263" class="emergency-call-link tabular-nums">কল ১৬২৬৩</a>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-full" data-go-view="emergency">
+                    হাসপাতাল ডিরেক্টরি
+                  </button>
+                </section>
+
+                <!-- Specialist Doctor Network & Online Consultation -->
+                <section class="specialist-panel" aria-labelledby="specialist-network-heading">
+                  <div class="specialist-body">
+                    <div class="specialist-kicker">ভবিষ্যৎ সেবা · Coming Soon</div>
+                    <h2 id="specialist-network-heading" class="specialist-title">বিশেষজ্ঞ ডাক্তার নেটওয়ার্ক</h2>
+                    <p id="early-access-status" class="specialist-desc">
+                      ব্যবহারকারীর আগ্রহের ভিত্তিতে অনলাইন ও বিশেষজ্ঞ পরামর্শ চালু হবে।
+                    </p>
+                    <div class="interest-meter-row">
+                      <span>মোট আগ্রহী:</span>
+                      <span id="early-access-count" class="interest-count-value tabular-nums">১৪২ জন আগ্রহী</span>
+                    </div>
+                    <div class="specialist-actions">
+                      <button id="early-access-btn" type="button" class="btn btn-primary btn-full">
+                        আমি আগ্রহী · যুক্ত হন
+                      </button>
+                      <p id="early-access-feedback" class="specialist-feedback" hidden>
+                        ধন্যবাদ! আপনার আগ্রহ যুক্ত হয়েছে।
+                      </p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 1: SebaProttoy Ai Unified Assistant Hub -->
+          <section class="workspace-stack view-section" data-view-section="bondhu" hidden aria-labelledby="view-bondhu-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">স্মার্ট টুলস · সমন্বিত স্বাস্থ্য সহকারী</span>
+                  <h1 id="view-bondhu-title" class="view-title"><span class="brand-wordmark">SebaProttoy</span> Ai</h1>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Hero Status & Control Bar -->
+            <div class="ai-hero-bar">
+              <div class="ai-hero-identity">
+                <span class="ai-hero-emblem" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <div class="ai-hero-title-row">
+                    <span class="ai-hero-title"><span class="brand-wordmark">SebaProttoy</span> Ai সহকারী</span>
+                    <span class="ai-status-pill">● Round 1 মকআপ · ডেমো প্রিভিউ</span>
+                  </div>
+                  <div class="panel-subtitle">নমুনা প্রশ্নের প্রিভিউ দেখুন — প্রকৃত AI ইঞ্জিন Round 3-এ যুক্ত হবে</div>
+                </div>
+              </div>
+              <div class="ai-hero-controls">
+                <button id="bondhu-new-chat-btn" type="button" class="btn btn-secondary">
+                  + নতুন চ্যাট
+                </button>
+                <button id="bondhu-speak-btn" type="button" class="btn btn-secondary">
+                  ভয়েস স্পিকার অফ
+                </button>
+              </div>
+            </div>
+
+            <div class="bondhu-shell">
+              <div class="bondhu-chat-card">
+                <div class="bondhu-topic-strip" role="group" aria-label="আলোচনার বিষয় নির্বাচন করুন">
+                  <button type="button" class="segmented-tab is-active" data-bondhu-topic="general" aria-pressed="true">সব বিষয়</button>
+                  <button type="button" class="segmented-tab" data-bondhu-topic="report" aria-pressed="false">রিপোর্ট ব্যাখ্যা</button>
+                  <button type="button" class="segmented-tab" data-bondhu-topic="bill" aria-pressed="false">বিল যাচাই</button>
+                  <button type="button" class="segmented-tab" data-bondhu-topic="visit" aria-pressed="false">ভিজিট প্রস্তুতি</button>
+                  <button type="button" class="segmented-tab" data-bondhu-topic="cost" aria-pressed="false">খরচ তথ্য</button>
+                </div>
+
+                <div id="bondhu-thread" class="bondhu-thread" aria-live="polite"></div>
+
+                <!-- Quick Action Chips inside AI card -->
+                <div class="ai-chips-bar">
+                  <button
+                    type="button"
+                    class="ai-quick-chip"
+                    data-bondhu-prompt="আমার আগের সিবিসি রক্ত পরীক্ষার রিপোর্টে হিমোগ্লোবিন কত ছিল?"
+                  >
+                    হিমোগ্লোবিন রিপোর্ট
+                  </button>
+                  <button
+                    type="button"
+                    class="ai-quick-chip"
+                    data-bondhu-prompt="নমুনা হাসপাতালের বিলে কোনো বাড়তি চার্জ বা হিসাবের পার্থক্য আছে কি?"
+                  >
+                    বিলের হিসাব যাচাই
+                  </button>
+                  <button
+                    type="button"
+                    class="ai-quick-chip"
+                    data-bondhu-prompt="গত ৩ দিন ধরে জ্বর ও কাশি, ডাক্তার দেখানোর আগে কী কী প্রশ্ন করবো?"
+                  >
+                    ডাক্তার ভিজিট প্রশ্ন
+                  </button>
+                  <button
+                    type="button"
+                    class="ai-quick-chip"
+                    data-bondhu-prompt="ঢাকায় সিবিসি রক্ত পরীক্ষা ও বুক এক্স-রের আনুমানিক খরচ কত?"
+                  >
+                    পরীক্ষার খরচ
+                  </button>
+                  <button
+                    type="button"
+                    class="ai-quick-chip"
+                    data-bondhu-prompt="আমার আগের প্রেসক্রিপশন ও অ্যালার্জি তথ্য দেখাও"
+                  >
+                    প্রেসক্রিপশন ও অ্যালার্জি
+                  </button>
+                </div>
+
+                <form id="bondhu-form" class="bondhu-composer">
+                  <label for="bondhu-input" class="sr-only">SebaProttoy Ai-কে আপনার প্রশ্ন লিখুন</label>
+                  <div class="bondhu-composer-bar">
+                    <input
+                      id="bondhu-input"
+                      type="text"
+                      class="form-input"
+                      autocomplete="off"
+                      placeholder="রিপোর্ট, বিল, ভিজিট বা খরচ সম্পর্কে বাংলায় লিখুন..."
+                    />
+                    <button id="bondhu-mic-btn" type="button" class="mic-btn" aria-label="বাংলায় মুখে বলুন">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                      <span>বাংলায় বলুন</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">পাঠান</button>
+                  </div>
+                  <div id="bondhu-voice-status" class="voice-status-note"></div>
+                </form>
+              </div>
+
+              <aside class="panel-card workspace-stack" aria-label="চ্যাট হিস্ট্রি ও দ্রুত প্রশ্ন">
+                <div class="bondhu-history-section">
+                  <div class="bondhu-history-header">
+                    <div>
+                      <h2 class="panel-title">পূর্বের চ্যাট হিস্ট্রি</h2>
+                      <p class="panel-subtitle">যেকোনো পুরোনো চ্যাটে ক্লিক করে আবার কথা বলুন</p>
+                    </div>
+                    <span id="bondhu-history-count" class="bondhu-history-count tabular-nums">০টি</span>
+                  </div>
+                  <div id="bondhu-history-list" class="bondhu-history-list"></div>
+                </div>
+
+                <div class="bondhu-aside-divider"></div>
+
+                <div>
+                  <h2 class="panel-title">দ্রুত জিজ্ঞাসা ও শর্টকাট</h2>
+                  <p class="panel-subtitle">এক ক্লিকে উত্তর দেখুন বা সংশ্লিষ্ট টুল খুলুন</p>
+                </div>
+
+                <div class="bondhu-prompts-grid">
+                  <button
+                    type="button"
+                    class="bondhu-prompt-btn"
+                    data-bondhu-prompt="আমার আগের সিবিসি রক্ত পরীক্ষার রিপোর্টে হিমোগ্লোবিন কত ছিল?"
+                  >
+                    আগের সিবিসি রিপোর্টে হিমোগ্লোবিন কত ছিল?
+                  </button>
+                  <button
+                    type="button"
+                    class="bondhu-prompt-btn"
+                    data-bondhu-prompt="নমুনা হাসপাতালের বিলে কোনো বাড়তি চার্জ বা হিসাবের পার্থক্য আছে কি?"
+                  >
+                    হাসপাতালের বিলে কোনো হিসাবের পার্থক্য আছে কি?
+                  </button>
+                  <button
+                    type="button"
+                    class="bondhu-prompt-btn"
+                    data-bondhu-prompt="গত ৩ দিন ধরে জ্বর ও কাশি, ডাক্তার দেখানোর আগে কী কী প্রশ্ন করবো?"
+                  >
+                    জ্বর ও কাশি নিয়ে ডাক্তারকে কী কী প্রশ্ন করবো?
+                  </button>
+                </div>
+
+                <div class="panel-footer-bar">
+                  <span>সরাসরি টুলস:</span>
+                  <div class="bill-upload-actions">
+                    <button type="button" class="quick-search-btn" data-go-view="bill">বিল পরীক্ষা</button>
+                    <button type="button" class="quick-search-btn" data-go-view="visit">ভিজিট সহকারী</button>
+                    <button type="button" class="quick-search-btn" data-go-view="files">মেডিকেল ফাইল</button>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- VIEW 2: Smart Healthcare Cost Finder -->
+          <section class="workspace-stack view-section" data-view-section="cost" hidden aria-labelledby="view-cost-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · খরচ তুলনা</span>
+                  <h1 id="view-cost-title" class="view-title">চিকিৎসার খরচ খুঁজুন</h1>
+                  <p class="view-subtitle">জেলা ও পরীক্ষা অনুযায়ী আনুমানিক খরচ</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="filter-field">
+                <label class="form-label" for="cost-district-select">জেলা নির্বাচন করুন</label>
+                <select id="cost-district-select" class="form-select">
+                  <option value="all">সব জেলা (নমুনা)</option>
+                  <option value="ঢাকা">ঢাকা</option>
+                  <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                  <option value="সিলেট">সিলেট</option>
+                  <option value="রাজশাহী">রাজশাহী</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label class="form-label" for="cost-service-select">পরীক্ষা বা সার্জারি</label>
+                <select id="cost-service-select" class="form-select">
+                  <option value="all">সব পরীক্ষা ও সার্জারি</option>
+                  <option value="thyroid">থাইরয়েড প্রোফাইল (TSH, FT3, FT4)</option>
+                  <option value="cbc">সিবিসি (CBC) রক্ত পরীক্ষা</option>
+                  <option value="lipid">লিপিড প্রোফাইল</option>
+                  <option value="xray">বুক এক্স-রে (Chest X-Ray)</option>
+                  <option value="appendectomy">অ্যাপেনডিক্টমি সার্জারি (সম্ভাব্য পরিসীমা)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="cost-results-grid" class="workspace-stack"></div>
+          </section>
+
+          <!-- VIEW 3: Hospital Bill Analyzer -->
+          <section class="workspace-stack view-section" data-view-section="bill" hidden aria-labelledby="view-bill-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · বিল পর্যালোচনা</span>
+                  <h1 id="view-bill-title" class="view-title">হাসপাতালের বিল পরীক্ষা</h1>
+                  <p class="view-subtitle">ছবি বা ফাইলে বিলের হিসাব যাচাই</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card workspace-stack">
+              <div class="bill-upload-box">
+                <div>
+                  <div class="panel-title">বিল আপলোড অথবা ক্যামেরা ব্যবহার করুন</div>
+                  <div id="bill-demo-filename" class="panel-subtitle">sample-hospital-bill-01.pdf (নমুনা)</div>
+                </div>
+                <div class="bill-upload-actions">
+                  <label class="btn btn-secondary" for="bill-demo-file-input">ফাইল আপলোড</label>
+                  <input id="bill-demo-file-input" type="file" accept=".pdf,image/*" class="sr-only" />
+
+                  <label class="btn btn-secondary" for="bill-camera-file-input">ক্যামেরায় ছবি তুলুন</label>
+                  <input id="bill-camera-file-input" type="file" accept="image/*" capture="environment" class="sr-only" />
+
+                  <button id="bill-camera-scan-btn" type="button" class="btn btn-secondary">
+                    ক্যামেরা স্ক্যান প্রিভিউ
+                  </button>
+                </div>
+              </div>
+
+              <div id="bill-preview-box" class="bill-preview-box" hidden>
+                <img
+                  id="bill-preview-thumb"
+                  class="bill-preview-thumb"
+                  alt="আপলোডকৃত বিলের প্রিভিউ"
+                  referrerpolicy="no-referrer"
+                  hidden
+                />
+                <div id="bill-preview-caption" class="panel-subtitle"></div>
+              </div>
+
+              <div class="bill-controls-row">
+                <div class="filter-field">
+                  <label class="form-label" for="bill-preset-select">নমুনা বিল নির্বাচন করুন</label>
+                  <select id="bill-preset-select" class="form-select">
+                    <option value="mismatch">নমুনা হাসপাতাল বিল #১ (হিসাব পার্থক্যসহ)</option>
+                    <option value="accurate">নমুনা ডায়াগনস্টিক বিল #২ (হিসাব সঠিক)</option>
+                  </select>
+                </div>
+                <button id="bill-analyze-btn" type="button" class="btn btn-primary">
+                  বিল বিশ্লেষণ দেখুন
+                </button>
+              </div>
+
+              <div id="bill-analysis-output" class="workspace-stack"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: Doctor Visit Assistant -->
+          <section class="workspace-stack view-section" data-view-section="visit" hidden aria-labelledby="view-visit-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · ভিজিট সহায়তা</span>
+                  <h1 id="view-visit-title" class="view-title">ডাক্তার ভিজিট সহকারী</h1>
+                  <p class="view-subtitle">ভিজিটের আগে ও পরে লিখে বা বাংলায় বলে প্রশ্ন সাজান</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="segmented-tabs" role="group" aria-label="ভিজিট সহকারীর ধাপ">
+              <button type="button" class="segmented-tab is-active" data-visit-tab="before" aria-pressed="true">
+                ভিজিটের আগে (প্রস্তুতি)
+              </button>
+              <button type="button" class="segmented-tab" data-visit-tab="after" aria-pressed="false">
+                ভিজিটের পরে (পরামর্শ সামারি)
+              </button>
+            </div>
+
+            <!-- Before Visit Panel (20-Symptom Grid + Bangla Voice) -->
+            <div id="visit-before-panel" class="workspace-stack">
+              <div class="panel-card workspace-stack">
+                <div class="panel-header" style="margin-bottom: 2px;">
+                  <div class="panel-title-wrap">
+                    <h2 class="panel-title">
+                      উপসর্গ বাছাই করুন (<span id="visit-selected-count" class="tabular-nums">১টি নির্বাচিত</span>)
+                    </h2>
+                    <p class="panel-subtitle">উপসর্গ বাছাই করে ডাক্তারকে কী বলবেন তার সিরিয়াল তালিকা পান</p>
+                  </div>
+                  <button id="visit-clear-symptoms-btn" type="button" class="popover-action-link">
+                    সব মুছুন
+                  </button>
+                </div>
+
+                <div class="symptom-chips-grid">
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="fever" checked />
+                    <span>জ্বর ও কাঁপুনি</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="fatigue" />
+                    <span>তীব্র দুর্বলতা ও ক্লান্তি</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="headache" />
+                    <span>মাথাব্যথা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="dizziness" />
+                    <span>মাথা ঘোরা ও ভারসাম্যহীনতা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="cough" />
+                    <span>টানা কাশি (শুকনো বা কফসহ)</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="breathlessness" />
+                    <span>শ্বাসকষ্ট বা বুক আঁটসাঁট লাগা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="sore_throat" />
+                    <span>গলা ব্যথা ও ঢোক গিলতে কষ্ট</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="chest_pain" />
+                    <span>বুক ব্যথা বা চাপ অনুভব</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="palpitation" />
+                    <span>বুক ধড়ফড় বা অনিয়মিত হৃদস্পন্দন</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="stomach_pain" />
+                    <span>পেট ব্যথা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="acidity" />
+                    <span>বুক জ্বালাপোড়া ও গ্যাস্ট্রিক</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="nausea" />
+                    <span>বমি বা বমি বমি ভাব</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="bowel" />
+                    <span>পাতলা পায়খানা বা কোষ্ঠকাঠিন্য</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="body_pain" />
+                    <span>শরীর, কোমর বা জয়েন্ট ব্যথা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="skin_allergy" />
+                    <span>ত্বকে র‍্যাশ, চুলকানি বা অ্যালার্জি</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="eye_vision" />
+                    <span>চোখে ঝাপসা দেখা বা ব্যথা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="sleep_issue" />
+                    <span>ঘুমের সমস্যা ও অস্থিরতা</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="appetite_loss" />
+                    <span>ক্ষুধামন্দা ও খাবারে অরুচি</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="urine_burn" />
+                    <span>প্রস্রাবে জ্বালাপোড়া বা ঘন ঘন প্রস্রাব</span>
+                  </label>
+                  <label class="symptom-option">
+                    <input type="checkbox" data-symptom-id="bp_fluctuation" />
+                    <span>রক্তচাপ ওঠানামা (উচ্চ বা নিম্ন)</span>
+                  </label>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label sr-only" for="visit-custom-note">অতিরিক্ত তথ্য লিখুন বা মুখে বলুন</label>
+                  <div class="voice-input-row">
+                    <input
+                      id="visit-custom-note"
+                      type="text"
+                      class="form-input"
+                      placeholder="অতিরিক্ত তথ্য (যেমন: কত দিন ধরে সমস্যা, আগের ওষুধ)..."
+                    />
+                    <button id="visit-before-mic-btn" type="button" class="mic-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                      <span>মুখে বলুন</span>
+                    </button>
+                  </div>
+                  <div id="visit-before-voice-status" class="voice-status-note"></div>
+                </div>
+
+                <div>
+                  <button id="visit-generate-btn" type="button" class="btn btn-primary">
+                    সাবমিট করুন — ডাক্তারকে বলার তালিকা দেখুন
+                  </button>
+                </div>
+              </div>
+
+              <div id="visit-prep-output"></div>
+            </div>
+
+            <!-- After Visit Panel -->
+            <div id="visit-after-panel" class="workspace-stack" hidden>
+              <div class="panel-card workspace-stack">
+                <div>
+                  <h2 class="panel-title">ভিজিট পরবর্তী ডাক্তারের পরামর্শ</h2>
+                  <p class="panel-subtitle">ডাক্তারের নির্দেশনা লিখে বা মুখে বললে সহজ বাংলায় করণীয় সাজানো হবে</p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="after-visit-note-input">নির্দেশনা লিখুন বা বাংলায় মুখে বলুন</label>
+                  <div class="voice-input-row">
+                    <textarea
+                      id="after-visit-note-input"
+                      class="form-textarea"
+                      placeholder="যেমন: ৩ দিন জ্বর দেখতে বলেছেন, সকালে সিবিসি পরীক্ষা ও ৭ দিন পর ফলো-আপ..."
+                    ></textarea>
+                    <button id="visit-after-mic-btn" type="button" class="mic-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                      <span>নোট মুখে বলুন</span>
+                    </button>
+                  </div>
+                  <div id="after-visit-voice-status" class="voice-status-note"></div>
+                </div>
+
+                <div>
+                  <button id="after-visit-generate-btn" type="button" class="btn btn-primary">
+                    ভিজিট পরবর্তী সামারি তৈরি করুন
+                  </button>
+                </div>
+              </div>
+
+              <div id="after-visit-output"></div>
+
+              <div class="panel-card">
+                <div class="panel-footer-bar" style="margin-top: 0; padding-top: 0; border-top: none;">
+                  <span>পরবর্তী ভিজিট মনে রাখতে রিমাইন্ডারে যোগ করুন</span>
+                  <button id="after-visit-add-reminder-btn" type="button" class="btn btn-primary">
+                    ফলো-আপ রিমাইন্ডারে যোগ করুন
+                  </button>
+                </div>
+                <p id="after-visit-feedback" class="specialist-feedback" style="margin-top: 8px;" hidden>
+                  “৭ দিন পর ফলো-আপ” রিমাইন্ডারটি তালিকায় যুক্ত হয়েছে।
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: Personal Medical Locker (Upload + Dated Report Grid) -->
+          <section class="workspace-stack view-section" data-view-section="files" hidden aria-labelledby="view-files-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · মেডিকেল লকার</span>
+                  <h1 id="view-files-title" class="view-title">আমার মেডিকেল ফাইল</h1>
+                  <p class="view-subtitle">নতুন রিপোর্ট আপলোড করলে স্বয়ংক্রিয়ভাবে আজকের তারিখ যুক্ত হবে</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="allergy-strip">
+              <div>
+                <strong>অ্যালার্জি সতর্কতা:</strong>
+                <span id="allergy-note-text">পেনিসিলিন গ্রুপের ওষুধে অ্যালার্জি (ব্যবহারকারী সংরক্ষিত নমুনা)</span>
+              </div>
+              <span class="locker-total-pill tabular-nums">
+                সর্বমোট রিপোর্ট: <strong id="locker-total-count">৪টি</strong>
+              </span>
+            </div>
+
+            <div class="locker-split-grid">
+              <!-- Left Column: Auto-dated Report Upload Card -->
+              <form id="locker-upload-form" class="panel-card is-sea-accent workspace-stack" novalidate>
+                <div class="panel-header" style="margin-bottom: 0;">
+                  <h2 class="panel-title">নতুন রিপোর্ট আপলোড</h2>
+                  <span id="locker-today-pill" class="locker-date-pill tabular-nums">২৯ নভেম্বর ২০২৬</span>
+                </div>
+
+                <div class="form-field">
+                  <span class="form-label">ফাইল নির্বাচন (PDF বা ছবি)</span>
+                  <label for="locker-file-input" class="locker-file-dropzone">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span id="locker-file-label">রিপোর্টের ফাইল বেছে নিন</span>
+                  </label>
+                  <input id="locker-file-input" type="file" accept=".pdf,image/*" class="sr-only" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="locker-upload-title">রিপোর্টের নাম</label>
+                  <input
+                    id="locker-upload-title"
+                    type="text"
+                    class="form-input"
+                    placeholder="যেমন: হরমোন টেস্ট বা সিবিসি রিপোর্ট"
+                    required
+                  />
+                </div>
+
+                <div class="auth-form-two-col">
+                  <div class="form-field">
+                    <label class="form-label" for="locker-upload-category">ধরন</label>
+                    <select id="locker-upload-category" class="form-select">
+                      <option value="lab">ল্যাব রিপোর্ট</option>
+                      <option value="prescription">প্রেসক্রিপশন</option>
+                      <option value="imaging">ইমেজিং রিপোর্ট</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="locker-upload-lab">হাসপাতাল / ল্যাব</label>
+                    <input
+                      id="locker-upload-lab"
+                      type="text"
+                      class="form-input"
+                      placeholder="যেমন: ল্যাবএইড, ঢাকা"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="locker-upload-note">সংক্ষিপ্ত নোট (ঐচ্ছিক)</label>
+                  <input
+                    id="locker-upload-note"
+                    type="text"
+                    class="form-input"
+                    placeholder="যেমন: হিমোগ্লোবিন ১৩.৮, সব স্বাভাবিক"
+                  />
+                </div>
+
+                <div id="locker-upload-error" class="form-error" role="alert"></div>
+
+                <button id="locker-upload-submit-btn" type="submit" class="btn btn-primary btn-full">
+                  অটো-তারিখসহ আপলোড করুন
+                </button>
+              </form>
+
+              <!-- Right Column: Dated Medical Reports Grid -->
+              <div class="panel-card">
+                <div class="panel-header">
+                  <div class="panel-title-wrap">
+                    <h2 class="panel-title">আমার আগের রিপোর্টের নমুনা</h2>
+                    <p class="panel-subtitle">প্রতিটি রিপোর্টের উপরে তারিখ যুক্ত আছে</p>
+                  </div>
+
+                  <div class="segmented-tabs" role="group" aria-label="লকার ফাইল ফিল্টার">
+                    <button type="button" class="segmented-tab is-active" data-locker-filter="all" aria-pressed="true">সবগুলো</button>
+                    <button type="button" class="segmented-tab" data-locker-filter="lab" aria-pressed="false">ল্যাব</button>
+                    <button type="button" class="segmented-tab" data-locker-filter="prescription" aria-pressed="false">প্রেসক্রিপশন</button>
+                    <button type="button" class="segmented-tab" data-locker-filter="imaging" aria-pressed="false">ইমেজিং</button>
+                  </div>
+                </div>
+
+                <div id="locker-records-list" class="locker-cards-grid"></div>
+              </div>
+            </div>
+
+            <div class="panel-card workspace-stack">
+              <div>
+                <h2 class="panel-title">রিপোর্ট-ভিত্তিক প্রশ্নোত্তর</h2>
+                <p class="panel-subtitle">সংরক্ষিত রিপোর্ট ও তারিখ উল্লেখসহ উত্তর দেখুন</p>
+              </div>
+
+              <div class="qa-prompts-row">
+                <button type="button" class="segmented-tab is-active" data-qa-key="hemoglobin" aria-pressed="true">
+                  হিমোগ্লোবিন মান কত ছিল?
+                </button>
+                <button type="button" class="segmented-tab" data-qa-key="prescription" aria-pressed="false">
+                  প্রেসক্রিপশনের নির্দেশনা
+                </button>
+                <button type="button" class="segmented-tab" data-qa-key="allergy" aria-pressed="false">
+                  অ্যালার্জি তথ্য
+                </button>
+              </div>
+
+              <div class="qa-answer-box">
+                <div id="qa-question-text" class="panel-title">গতবার আমার হিমোগ্লোবিন কত ছিল?</div>
+                <p id="qa-answer-text" class="specialist-desc"></p>
+                <div id="qa-source-text" class="qa-source-line"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: Smart Follow-up & Reminder -->
+          <section class="workspace-stack view-section" data-view-section="followup" hidden aria-labelledby="view-followup-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · সময়সূচি</span>
+                  <h1 id="view-followup-title" class="view-title">ফলো-আপ ও রিমাইন্ডার</h1>
+                  <p class="view-subtitle">ভিজিট, পরীক্ষা ও ওষুধের সময়সূচি</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <h2 class="panel-title">সকল রিমাইন্ডার (নমুনা)</h2>
+                  <p class="panel-subtitle">অবস্থা পরিবর্তন করতে আইটেমে ক্লিক করুন</p>
+                </div>
+
+                <div class="segmented-tabs" role="group" aria-label="ফলো-আপ ভিউ ফিল্টার">
+                  <button type="button" class="segmented-tab is-active" data-followup-view-filter="all" aria-pressed="true">সবগুলো</button>
+                  <button type="button" class="segmented-tab" data-followup-view-filter="pending" aria-pressed="false">বাকি আছে</button>
+                  <button type="button" class="segmented-tab" data-followup-view-filter="completed" aria-pressed="false">সম্পন্ন</button>
+                </div>
+              </div>
+
+              <div id="followup-full-list" class="followup-list"></div>
+
+              <div class="panel-footer-bar">
+                <span id="followup-full-summary" class="tabular-nums">বাকি আছে: ২টি</span>
+                <button id="add-reminder-view-btn" type="button" class="btn btn-primary">
+                  + নতুন রিমাইন্ডার যোগ করুন
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 7: Emergency Hospital Directory -->
+          <section class="workspace-stack view-section" data-view-section="emergency" hidden aria-labelledby="view-emergency-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ওয়ার্কস্পেস · জরুরি যোগাযোগ</span>
+                  <h1 id="view-emergency-title" class="view-title">জরুরি হাসপাতাল সহায়তা</h1>
+                  <p class="view-subtitle">সরাসরি হেল্পলাইন ও জেলাভিত্তিক হাসপাতাল</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-notice-banner is-danger">
+              <div class="bill-controls-row" style="align-items: center;">
+                <span><strong>জরুরি কল:</strong> জাতীয় জরুরি সেবা <strong>৯৯৯</strong> বা স্বাস্থ্য বাতায়ন <strong>১৬২৬৩</strong></span>
+                <div class="bill-upload-actions">
+                  <a href="tel:999" class="btn btn-danger-solid">কল করুন (৯৯৯)</a>
+                  <a href="tel:16263" class="btn btn-danger-outline">কল (১৬২৬৩)</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="filter-field">
+                <label class="form-label" for="emergency-district-select">জেলা নির্বাচন করুন</label>
+                <select id="emergency-district-select" class="form-select">
+                  <option value="all">সব জেলা (নমুনা ডিরেক্টরি)</option>
+                  <option value="ঢাকা">ঢাকা</option>
+                  <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                  <option value="সিলেট">সিলেট</option>
+                  <option value="খুলনা">খুলনা</option>
+                  <option value="রাজশাহী">রাজশাহী</option>
+                </select>
+              </div>
+              <label class="filter-checkbox-label">
+                <input id="emergency-247-checkbox" type="checkbox" />
+                <span>শুধু ২৪/৭ জরুরি সেবা</span>
+              </label>
+            </div>
+
+            <div id="emergency-directory-grid" class="comparison-grid"></div>
+          </section>
+
+          <!-- VIEW 8: Future Specialist Network & Online Consultation (No SDG / Business Model) -->
+          <section class="workspace-stack view-section" data-view-section="network" hidden aria-labelledby="view-network-title">
+            <div class="view-topbar">
+              <div class="view-topbar-left">
+                <button type="button" class="back-nav-btn" data-go-view="dashboard">
+                  ← ড্যাশবোর্ড
+                </button>
+                <div class="view-heading-group">
+                  <span class="view-kicker">ভবিষ্যৎ সেবা · Coming Soon</span>
+                  <h1 id="view-network-title" class="view-title">বিশেষজ্ঞ ডাক্তার নেটওয়ার্ক ও অনলাইন পরামর্শ</h1>
+                  <p class="view-subtitle">ব্যবহারকারীদের আগ্রহের ভিত্তিতে ঢাকার বাইরেও বিশেষজ্ঞ সেবা যুক্ত হবে।</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="visit-output-grid">
+              <article class="panel-card is-sea-accent workspace-stack">
+                <div class="specialist-kicker">ভবিষ্যৎ সেবা ০১ · Coming Soon</div>
+                <h2 class="panel-title">বিশেষজ্ঞ ডাক্তারের নেটওয়ার্ক</h2>
+                <p class="specialist-desc">
+                  জেলা ও উপজেলার রোগীদের জন্য যাচাইকৃত বিশেষজ্ঞ ডাক্তার অনুসন্ধান, যোগ্যতা ও চেম্বার সময়সূচি তথ্য।
+                </p>
+                <ul class="specialist-list">
+                  <li>জেলা অনুযায়ী বিশেষজ্ঞ ডাক্তার তালিকা</li>
+                  <li>চেম্বার ঠিকানা ও সাক্ষাতের সময়সূচি</li>
+                </ul>
+              </article>
+
+              <article class="panel-card is-sea-accent workspace-stack">
+                <div class="specialist-kicker">ভবিষ্যৎ সেবা ০২ · ব্যবহারকারী চাহিদা-ভিত্তিক</div>
+                <h2 class="panel-title">অনলাইন ডাক্তার পরামর্শ</h2>
+                <p class="specialist-desc">
+                  ব্যবহারকারীরা কতটা আগ্রহী তার ভিত্তিতে দূরবর্তী রোগীদের জন্য অনলাইন অ্যাপয়েন্টমেন্ট ও ভিডিও পরামর্শ চালু হবে।
+                </p>
+                <div class="interest-meter-row">
+                  <span>মোট আগ্রহী ব্যবহারকারী:</span>
+                  <span id="network-view-count" class="interest-count-value tabular-nums">১৪২ জন আগ্রহী</span>
+                </div>
+                <div class="specialist-actions">
+                  <button id="network-view-early-btn" type="button" class="btn btn-primary btn-full">
+                    আমি আগ্রহী · তালিকায় যুক্ত হন
+                  </button>
+                  <p id="network-view-feedback" class="specialist-feedback" hidden>
+                    ধন্যবাদ! আপনার আগ্রহ তালিকায় যুক্ত হয়েছে।
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <footer class="dashboard-footer">
+          <span><span class="brand-wordmark">SebaProttoy</span> — আপনার ব্যক্তিগত স্বাস্থ্যসেবা সহযোগী (MIT License)</span>
+          <span>নমুনা তথ্য প্রদর্শিত হচ্ছে · কোনো প্রকৃত চিকিৎসা পরামর্শ বা যাচাইকৃত মূল্য নয়</span>
+        </footer>
+      </div>
+
+      <!-- Mobile Bottom Navigation (SebaProttoy Mobile App Style) -->
+      <nav class="mobile-bottom-nav" aria-label="মোবাইল দ্রুত নেভিগেশন">
+        <button type="button" class="mobile-bottom-btn is-active" data-go-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>ড্যাশবোর্ড</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" data-go-view="cost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>খরচ</span>
+        </button>
+        <button type="button" class="mobile-bottom-ai-wrap" data-go-view="bondhu" aria-label="SebaProttoy Ai খুলুন">
+          <span class="mobile-bottom-ai-circle" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 19l-1.9-6.4L4 10.7l6.1-1.9L12 3z"></path>
+            </svg>
+          </span>
+          <span><span class="brand-wordmark">SebaProttoy</span> Ai</span>
+        </button>
+        <button type="button" class="mobile-bottom-btn" data-go-view="followup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>ফলো-আপ</span>
+        </button>
+        <button id="mobile-bottom-menu-btn" type="button" class="mobile-bottom-btn" aria-label="মেনু খুলুন">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>মেনু</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Accessible Modal Overlay -->
+    <div
+      id="dashboard-modal-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div id="modal-kicker" class="modal-kicker"></div>
+            <h2 id="modal-title" class="modal-title"></h2>
+          </div>
+          <button
+            id="modal-close-btn"
+            type="button"
+            class="modal-close-btn"
+            aria-label="ডায়ালগ বন্ধ করুন"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button id="modal-secondary-btn" type="button" class="btn btn-secondary">বন্ধ করুন</button>
+          <button id="modal-primary-btn" type="button" class="btn btn-primary" hidden>সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./js/logic.js"></script>
+    <script defer src="./js/components.js"></script>
+    <script defer src="./js/dashboard.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
