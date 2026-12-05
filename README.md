@@ -8,7 +8,7 @@
 
 ## Team Information
 
-- **Team Name:** SebaProttoy Team
+- **Team Name:** Crusiders
 - **Track:** Medical & Healthcare (Aethermind 2026)
 - **Maintainer:** SebaProttoy Team
 
